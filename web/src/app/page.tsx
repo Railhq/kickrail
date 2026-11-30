@@ -2,6 +2,10 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { PLANS, planFeatures } from "@/lib/plans";
 
+// Rendered per request: the CDN in front of the app keys on the URL alone, so a cached
+// landing page would skip the middleware that sends signed-in visitors to /home.
+export const dynamic = "force-dynamic";
+
 const POINTS = [
   ["Attribution that survives ad blockers", "Report signups from your server with one API call. The browser script is a fallback, not the source of truth, and it can run through your own domain."],
   ["Creator codes that work at checkout", "Every affiliate code becomes a real Stripe promotion code. Podcast listeners who type JANE20 are credited to Jane without any cookie."],
