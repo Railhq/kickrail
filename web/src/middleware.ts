@@ -58,6 +58,13 @@ export async function middleware(req: NextRequest) {
   }
   const next = () => NextResponse.next({ request: { headers } });
   const { pathname } = req.nextUrl;
+  // Signed in on Kickrail's own site: the landing page hands off to /home, which picks the
+  // dashboard, the affiliate portal or onboarding. A stale cookie ends at /login, never back here.
+  if (pathname === "/" && (!host || OWN_HOSTS.has(host)) && (req.cookies.has("kr_session") || req.cookies.has("kr_partner"))) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/home";
+    return NextResponse.redirect(url);
+  }
   if (!host || OWN_HOSTS.has(host) || pathname.startsWith("/api/")) return next();
   const slug = await slugFor(host);
   if (!slug) return next();
