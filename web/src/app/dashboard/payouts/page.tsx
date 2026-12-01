@@ -49,7 +49,7 @@ export default async function PayoutsPage({ searchParams }: { searchParams: Prom
                       <input type="checkbox" name="affiliate_ids" value={l.affiliate_id} form={`manual-${cur}`} defaultChecked={!l.needs_tax_form} disabled={l.needs_tax_form} aria-label={`Paid ${l.name}`} />
                     </td>
                     <td className="px-5 py-3">
-                      <p className="font-medium">{l.name}</p>
+                      <p><Link href={`/dashboard/affiliates/${l.affiliate_id}`} className="font-medium hover:underline">{l.name || l.email}</Link></p>
                       <p className="text-xs text-muted">{l.email}</p>
                       {l.needs_tax_form && <p className="mt-1"><Badge tone="amber">tax form missing</Badge></p>}
                     </td>
@@ -121,7 +121,7 @@ export default async function PayoutsPage({ searchParams }: { searchParams: Prom
               return (
                 <tr key={u.affiliate_id} className="align-top">
                   <td className="px-5 py-3">
-                    <p className="font-medium">{u.name || u.email}</p>
+                    <p><Link href={`/dashboard/affiliates/${u.affiliate_id}`} className="font-medium hover:underline">{u.name || u.email}</Link></p>
                     {u.name && <p className="text-xs text-muted">{u.email}</p>}
                   </td>
                   <td className="px-5 py-3 num">{moneyMap(u.amounts)}</td>
