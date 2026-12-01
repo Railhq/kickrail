@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addCode, addMerchantLink, deleteCode, deleteMerchantLink, setRateOverride, updateAffiliate } from "@/app/actions";
 import { ActionForm, Submit } from "@/components/ActionForm";
-import { PortalView } from "@/components/PortalView";
 import { Badge, Card, Field } from "@/components/ui";
 import { api, authed } from "@/lib/backend";
 import type { Affiliate, Campaign, PortalView as View } from "@/lib/types";
@@ -105,17 +104,6 @@ export default async function AffiliateDetail({ params, searchParams }: { params
 
       <AffiliateCommissions affiliateId={id} tab={sp.tab} page={Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1)} />
 
-      <section>
-        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-ink bg-ink px-4 py-3 text-sm text-stone-200">
-          <span className="h-2 w-2 rounded-full bg-signal" />
-          <span>
-            <b className="text-white">Viewing as {view.affiliate.name || view.affiliate.email}.</b> This is their portal exactly as they see it, read-only.
-          </span>
-        </div>
-        <div className="rounded-2xl border border-dashed border-stone-300 p-4 sm:p-6">
-          <PortalView d={view} preview />
-        </div>
-      </section>
     </div>
   );
 }
